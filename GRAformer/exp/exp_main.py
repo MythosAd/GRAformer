@@ -17,7 +17,7 @@ from utils.tools import EarlyStopping, adjust_learning_rate, test_params_flop, v
 warnings.filterwarnings('ignore')
 
 # Each name is a module in models/ that defines a `Model` class.
-MODELS = ('GRAformer', 'PatchTST', 'PatchNorm', 'Prompt_TST', 'llama',
+MODELS = ('GRAformer', 'PatchTST', 'PatchNorm', 'Prompt_TST',
           'Linear', 'DLinear', 'NLinear', 'Mlinear',
           'MTGNN', 'StemGNN', 'ADLGNN', 'LSTNET',
           'Autoformer', 'Informer', 'Transformer')

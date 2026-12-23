@@ -11,6 +11,7 @@ A clean-up of the research code. The GRAformer architecture is unchanged. Traine
 - `run_longExp.py` and the main models no longer need `einops` or `scikit-learn`.
 - Added the files that were missing from the repository: `layers/Embed.py`, `layers/NormalizingFlow.py`, `models/Mlinear.py`, `scripts/`, `requirements.txt`.
 - Removed 32 unused files, and the XGBoost/LightGBM experiments inside `exp_main.py`. They remain in the git history.
+- Added the Apache 2.0 `LICENSE`. Removed the `llama` baseline and its two scripts, because its code came under GPL v3.
 
 ### Fixed
 
@@ -41,6 +42,7 @@ A clean-up of the research code. The GRAformer architecture is unchanged. Traine
 - `run_longExp.py` 和主要模型不再依赖 `einops` 和 `scikit-learn`。
 - 补上仓库里缺少的文件：`layers/Embed.py`、`layers/NormalizingFlow.py`、`models/Mlinear.py`、`scripts/`、`requirements.txt`。
 - 删除 32 个没有用到的文件，以及 `exp_main.py` 里的 XGBoost/LightGBM 实验代码，需要时可从 git 历史找回。
+- 新增 Apache 2.0 许可证 `LICENSE`。`llama` 基线的代码采用 GPL v3，因此连同它的两个脚本一起删除。
 
 ### 修复
 
