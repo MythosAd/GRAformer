@@ -7,11 +7,15 @@ __pycache__/
 # Data: several files exceed GitHub's 100 MB limit
 GRAformer/dataset/
 GRAformer/gate.csv
-GRAformer/pic/*.csv
+GRAformer/ensemble/input/
 
 # Written by run_longExp.py
 /GRAformer/checkpoints/
 /GRAformer/logs/
+/GRAformer/result.txt
 /GRAformer/results/
 /GRAformer/test_results/
 /GRAformer/scripts/**/logs/
+
+# Exploratory figures
+/GRAformer/pic/
