@@ -59,7 +59,7 @@ class PatchNorm_backbone(nn.Module):
             self.head = Flatten_Head(self.individual, self.n_vars, self.head_nf, target_window, head_dropout=head_dropout)
         if normflow:
             # norm-flow
-            self.NormalizingFlow =NormalizingFlow(c_in,target_window,dropout,nflow_dim=nflow_dim)
+            self.NormalizingFlow =NormalizingFlow(c_in,target_window,dropout,nflow_dim=nflow_dim,nflow_layers=nflow_layers)
         
     
     def forward(self, z):                                                                   # z: [bs x n_vars x seq_len]

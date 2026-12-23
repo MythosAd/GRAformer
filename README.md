@@ -1,15 +1,22 @@
-# GRAformer:A gated residual attention transformer for multivariate time series forecasting
+# GRAformer: A gated residual attention transformer for multivariate time series forecasting
 
-### This is an offical implementation of GRAformer: [A gated residual attention transformer for multivariate time series forecasting](https://www.sciencedirect.com/science/article/abs/pii/S0925231224002376).
+### This is the official implementation of GRAformer: [A gated residual attention transformer for multivariate time series forecasting](https://www.sciencedirect.com/science/article/abs/pii/S0925231224002376).
 
+
+See [CHANGELOG.md](CHANGELOG.md) for the latest changes (更新说明).
 
 ## Key Designs
 
-:star: **Gated Residual Attention**: segmentation of time series into subseries-level patches which are served as input tokens to Transformer.
+:star: **Gated Residual Attention**: every series is segmented into patches that serve as input tokens. Attention scores are accumulated from layer to layer, and the normalised weights are multiplied by a gate predicted from the query patch:
 
-:star: **Channel Adaptation Infusion**: A training approach where a subset of the model parameters are trained in a channel-dependent manner (e.g., based on specific tokens or relevance information), while the remaining parameters are trained independently in a channel-agnostic way.
+```
+S_l    = Q K^T / sqrt(d_k) + S_{l-1}
+output = (G * softmax(S_l)) V,    G = W_G x
+```
 
+:star: **Channel Adaptation Infusion**: a small subset of the parameters, the position embedding, is learned per variable (channel-dependent), while all remaining parameters are shared by the variables (channel-independent).
 
+The whole model is in [`GRAformer/models/GRAformer.py`](GRAformer/models/GRAformer.py), about 200 lines.
 
 ## Results
 
@@ -25,15 +32,41 @@ GRAformer outshines the best results achieved by Transformer-based models, deliv
 ## Getting Started
 
 
-1. Install requirements. ```pip install -r requirements.txt```
+All commands are run from the `GRAformer/` folder that contains `run_longExp.py`.
 
-2. Download data. You can download all the datasets from [Autoformer](https://drive.google.com/drive/folders/1ZOYpTUa82_jCcxIdTmyr0LXQfvaM9vIy). Create a seperate folder ```./dataset``` and put all the csv files in the directory.
+1. Install the requirements: ```pip install -r requirements.txt```
 
-3. Training. All the scripts are in the directory ```./scripts/```.  For example, if you want to get the multivariate forecasting results for weather dataset, just run the following command, and you can open ```./result.txt``` to see the results once the training is done:
+2. Download the datasets from [Autoformer](https://drive.google.com/drive/folders/1ZOYpTUa82_jCcxIdTmyr0LXQfvaM9vIy) and put the csv files into ```./dataset```.
 
+3. Train and evaluate. ```./scripts/GRUformer``` holds the configurations for GRAformer (GRUformer was its working title), the other folders those of the baselines:
 
-You can adjust the hyperparameters based on your needs (e.g. different patch length, different look-back windows and prediction lengths.). I also provide codes for the baseline models.
+```
+sh scripts/GRUformer/weather.sh
+```
 
+or call the entry point directly:
+
+```
+python run_longExp.py --is_training 1 --model GRAformer --model_id ETTh1_336_96 \
+    --data ETTh1 --data_path ETTh1.csv --enc_in 7 --seq_len 336 --pred_len 96 \
+    --e_layers 3 --n_heads 1 --d_model 32 --dropout 0.2 --patch_len 8 --stride 4 --padding_patch None \
+    --batch_size 256 --itr 1
+```
+
+The metrics are appended to ```./result.txt```, predictions are written to ```./results/``` and checkpoints to ```./checkpoints/```. Add ```--is_training 0``` to evaluate a saved checkpoint again. You can adjust the hyperparameters to your needs (e.g. different patch lengths, look-back windows and prediction lengths).
+
+### Project layout
+
+```
+GRAformer/
+  run_longExp.py     entry point: arguments, training, testing
+  exp/               training and evaluation loop
+  data_provider/     sliding-window datasets and loaders
+  models/            GRAformer.py and the baseline models
+  layers/            building blocks shared by the models
+  utils/             metrics, time features, early stopping, plotting
+  scripts/           experiment configurations
+```
 
 ## Acknowledgement
 
@@ -50,8 +83,6 @@ https://github.com/MAZiqing/FEDformer
 https://github.com/alipay/Pyraformer
 
 https://github.com/ts-kim/RevIN
-
-https://github.com/timeseriesAI/tsai
 
 https://github.com/timeseriesAI/tsai
 

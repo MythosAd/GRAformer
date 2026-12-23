@@ -7,7 +7,6 @@ from typing import Optional, Tuple
 
 import torch
 import torch.nn.functional as F
-from einops import rearrange
 from torch import nn
 
 
@@ -294,15 +293,14 @@ class Model(nn.Module):
 
         # time-coder
         if self.relation_encoder == 1:
-            h_relation = rearrange(x, 'bs n_vars patch_num d_model -> (bs patch_num) n_vars d_model')
+            h_relation = x.transpose(1, 2).flatten(0, 1)  # [bs * patch_num, n_vars, d_model]
 
             for layer in self.relation_layers:
                 h_relation = layer(h_relation, start_pos, None, None)
             h_relation = self.norm(h_relation)  # bs*n_vars patch_num d_model
-            h = rearrange(h_relation, '(bs patch_num) n_vars d_model -> (bs n_vars) patch_num d_model',
-                          patch_num=patch_num)
+            h = h_relation.reshape(-1, patch_num, *h_relation.shape[1:]).transpose(1, 2).flatten(0, 1)
         else:
-            h = rearrange(x, 'bs n_vars patch_num d_model -> (bs n_vars) patch_num d_model', n_vars=n_vars)
+            h = x.flatten(0, 1)
 
         seqlen = h.shape[1]  # x: [bs x n_vars x patch_num x patch_len]
         freqs_cis = self.freqs_cis[start_pos: start_pos + seqlen]
@@ -320,7 +318,7 @@ class Model(nn.Module):
         # output = self.output(h[:, -1, :])  # only compute last logits
         # return output.float()
 
-        z = rearrange(h, '(bs n_vars) patch_num d_model -> bs n_vars patch_num d_model', n_vars=n_vars)
+        z = h.reshape(-1, n_vars, *h.shape[1:])
         z = self.flatten_Head(z)  # z: [bs x n_vars x predict_step]
         dec_out = z.permute(0, 2, 1)
 

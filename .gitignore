@@ -1,0 +1,17 @@
+# Python and editors
+__pycache__/
+.venv/
+*.pyc
+.idea/
+
+# Data: several files exceed GitHub's 100 MB limit
+GRAformer/dataset/
+GRAformer/gate.csv
+GRAformer/pic/*.csv
+
+# Written by run_longExp.py
+/GRAformer/checkpoints/
+/GRAformer/logs/
+/GRAformer/results/
+/GRAformer/test_results/
+/GRAformer/scripts/**/logs/

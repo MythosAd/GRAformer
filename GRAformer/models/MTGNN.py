@@ -4,7 +4,6 @@ from torch.nn import init
 import numbers
 import torch.nn.functional as F
 
-from einops import rearrange
 class nconv(nn.Module):
     def __init__(self):
         super(nconv,self).__init__()
@@ -425,7 +424,7 @@ class Model(nn.Module):
 
     def forward(self, input):
         seq_len = input.size(1)   #  batch  seq_len   dim    batch 1 dim seq_len
-        input = rearrange(input, 'batch seq_len dim -> batch dim seq_len').unsqueeze(1)
+        input = input.transpose(1, 2).unsqueeze(1)  # [batch, 1, dim, seq_len]
 
         assert seq_len==self.seq_length, 'input sequence length not equal to preset sequence length'
 

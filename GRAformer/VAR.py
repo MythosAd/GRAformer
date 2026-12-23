@@ -1,7 +1,5 @@
 import numpy as np
 import pandas as pd
-from sklearn.metrics import mean_squared_error, mean_absolute_error
-from sklearn.preprocessing import StandardScaler
 from statsmodels.tsa.api import VAR
 import argparse
 parser = argparse.ArgumentParser(description='Autoformer & Transformer family for Time Series Forecasting')
@@ -191,8 +189,8 @@ if __name__ == '__main__':
         trues = np.array(trues)
 
         # 步骤 7: 计算测试集上的 MSE 和 MAE
-        mse = np.mean(np.abs(preds - trues))
-        mae = np.mean((preds - trues) ** 2)
+        mse = np.mean((preds - trues) ** 2)
+        mae = np.mean(np.abs(preds - trues))
         print(f'MSE: {mse}')
         print(f'MAE: {mae}')
         print('mse:{}, mae:{}'.format(mse, mae))
